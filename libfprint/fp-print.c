@@ -629,6 +629,10 @@ fp_print_equal (FpPrint *self, FpPrint *other)
 
       return TRUE;
 
+    case FPI_PRINT_SIGFM:
+      /* SIGFM templates are not byte-comparable with a fresh scan */
+      return FALSE;
+
     case FPI_PRINT_UNDEFINED:
       g_assert_not_reached ();
     }
